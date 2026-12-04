@@ -34,7 +34,15 @@ Read the relevant doc before working in an area, and keep it updated when things
 
 ## Rules for agents
 
-- **Never push to the remote** (no `git push`, no PRs, no opening branches on GitHub). The user pushes.
+- **Work on `master`, uncommitted.** Changes pile up on `master` across requests. Don't branch,
+  commit or push until Jade asks for a PR, and never push straight to `master` (every push to
+  `master` deploys to GitHub Pages).
+- **Keep `master` current.** Fetch at the start of every request and before a PR, bring new commits
+  in with `git pull --ff-only --autostash`, and fix any conflicts.
+- **Pull requests** follow Jade's `pr` skill (`~/.claude/skills/pr/SKILL.md`): a `type/short-issue`
+  branch, `type(scope): message` commits (as this repo already uses), before/after screenshots of
+  visual changes on the `pr-screenshots` branch, and never merged by Claude. Afterwards, back to
+  `master`, pull, and open the PR in Firefox.
 - **Record what you learn.** When you discover something non-obvious (a quirk, a decision, a gotcha), add it to this file or the right `documentation/` file in the same change.
 
 ## Gotchas
