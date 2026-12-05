@@ -178,6 +178,14 @@ The rules for deleting:
 - One full run hung in the player stage at about 1% CPU, with nothing written (deletion only happens at the end). It was stopped, and the next two runs completed in about 9 minutes each. When output isn't a terminal, the script now logs `player batch N/M`, so a stall is visible.
 - At runtime the player still skips anything that fails (see architecture.md).
 
+## Copyright notices and video sources
+
+Prefer videos from the speaker's own channel, their estate or foundation, a publisher, or another channel licensed to post them. Check a video's uploader with oEmbed (`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>&format=json`, fields `author_name`/`author_url`); no key needed.
+
+- **Ram Dass:** the official channel is **Baba Ram Dass (`@BabaRamDassChannel`)**, run by Love Serve Remember Foundation. ramdass.org's footer YouTube icon links to it, and the channel's About text names the foundation. Despite the fan-style name, it isn't a reupload channel.
+- **2026-12-05:** Google removed `/speakers/ram-dass/Ir5ydNXpJlA/` ("Being Free Together", from that official channel) from search after a copyright notice (Lumen notice 104772225). The video was removed from Ram Dass, along with `GXR7fQZi_VA` (the Maryland 1990 lecture, an unofficial reupload by CConsciousTV), which stays under Leary and McKenna for now. Both are saved in `jobs/removed-videos/2026-12-05-ram-dass-copyright-notice.json` (restorable with `check-videos --restore`). The home page default lecture is now "Path of the Heart" (`vKV_DuUcpws`, official channel).
+- **Removed lecture pages:** a lecture page only exists while its video is listed, so a removed video's URL would 404. For a reported URL, add a `redirects` entry in `astro.config.mjs` to the speaker page (done for `/speakers/ram-dass/Ir5ydNXpJlA`). Old `#speaker/<id>/…` player links already fall back to the default lecture (`readHash()` in `src/lib/player.ts`).
+
 ## Update jobs (`npm run update`)
 
 `jobs/update-speakers.cjs` and `jobs/update-music.cjs` (CommonJS, because the package is now `"type": "module"`) fetch each playlist's HTML page and parse `.pl-video-title-link` anchors. They then **overwrite** each entry's `videos` map in place. The speaker job also lowercases titles and strips the speaker's name prefix.
