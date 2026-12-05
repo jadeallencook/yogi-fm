@@ -1,0 +1,14 @@
+{
+  "createdAt": "2026-12-05T10:50:05.000Z",
+  "removed": [
+    {
+      "kind": "speaker",
+      "slug": "ram-dass",
+      "id": "GXR7fQZi_VA",
+      "title": "Maryland Lecture with Leary & McKenna",
+      "index": 14,
+      "reason": "unofficial reupload (CConsciousTV), removed from Ram Dass only; still listed under Leary and McKenna",
+      "source": "manual"
+    }
+  ]
+}

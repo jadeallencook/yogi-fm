@@ -178,6 +178,15 @@ The rules for deleting:
 - One full run hung in the player stage at about 1% CPU, with nothing written (deletion only happens at the end). It was stopped, and the next two runs completed in about 9 minutes each. When output isn't a terminal, the script now logs `player batch N/M`, so a stall is visible.
 - At runtime the player still skips anything that fails (see architecture.md).
 
+## Copyright notices and video sources
+
+Prefer videos from the speaker's own channel, their estate or foundation, a publisher, or another channel licensed to post them. Check a video's uploader with oEmbed (`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>&format=json`, fields `author_name`/`author_url`); no key needed.
+
+- **Ram Dass:** the official channel is **Baba Ram Dass (`@BabaRamDassChannel`)**, run by Love Serve Remember Foundation. ramdass.org's footer YouTube icon links to it, and the channel's About text names the foundation. Despite the fan-style name, it isn't a reupload channel.
+- **2026-12-05, notice 104772225 (Lumen):** Google removed `/speakers/ram-dass/Ir5ydNXpJlA/` ("Being Free Together") from search. The notice came from **Remove Your Media LLC on behalf of Vermillio LLC**, a takedown vendor working for Sony Music. It is an automated bulk notice, not from Ram Dass's foundation. The video is an official upload on @BabaRamDassChannel. Decision (Jade, 2026-12-05): keep the video, and file no counter-notice for now. If Google drops more pages or the notices continue, revisit.
+- **2026-12-05, Maryland 1990 lecture:** `GXR7fQZi_VA`, an unofficial reupload by CConsciousTV, was removed from Ram Dass only. It stays under Leary and McKenna for now. It is saved in `jobs/removed-videos/2026-12-05-ram-dass-copyright-notice.json` (restorable with `check-videos --restore`).
+- **Removed lecture pages:** a lecture page only exists while its video is listed, so a removed video's URL would 404. For a URL that was reported or indexed, add a `redirects` entry in `astro.config.mjs` to the speaker page. Old `#speaker/<id>/…` player links already fall back to the default lecture (`readHash()` in `src/lib/player.ts`).
+
 ## Update jobs (`npm run update`)
 
 `jobs/update-speakers.cjs` and `jobs/update-music.cjs` (CommonJS, because the package is now `"type": "module"`) fetch each playlist's HTML page and parse `.pl-video-title-link` anchors. They then **overwrite** each entry's `videos` map in place. The speaker job also lowercases titles and strips the speaker's name prefix.
