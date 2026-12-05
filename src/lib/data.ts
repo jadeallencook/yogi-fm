@@ -160,7 +160,7 @@ const defaultGenre = playableOr(music, 'classic-jazz');
 /** Shown when the URL has no (valid) selection. */
 export const defaults = {
   speaker: defaultSpeaker,
-  lecture: videoOr(speakers[defaultSpeaker], 'vKV_DuUcpws'),
+  lecture: videoOr(speakers[defaultSpeaker], 'Ir5ydNXpJlA'),
   genre: defaultGenre,
   music: videoOr(music[defaultGenre], 'WSqFnMy_WYU'),
 };

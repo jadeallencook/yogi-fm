@@ -13,9 +13,6 @@ export default defineConfig({
   redirects: {
     '/music/indian': '/music/sitar',
     '/music/trance': '/music/house',
-    // Removed after a copyright notice (2026-12-05, Lumen 104772225). Keep the old lecture
-    // page as a redirect so it never plays that video and doesn't 404 (data.md).
-    '/speakers/ram-dass/Ir5ydNXpJlA': '/speakers/ram-dass',
   },
   // The toolbar sits bottom-center, on top of the player controls, and swallows their
   // clicks (since 7.4.13 it also shows in `astro preview`). Never in production builds.
