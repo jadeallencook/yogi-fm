@@ -32,18 +32,11 @@ Read the relevant doc before working in an area, and keep it updated when things
 - `documentation/astro-migration.md`: migration decisions and remaining to-dos
 - `documentation/history.md`: project timeline, including the abandoned 2021 Prismic rewrite
 
-## Rules for agents
+## Git
 
-- **Work on `master`, uncommitted.** Changes pile up on `master` across requests. Don't branch,
-  commit or push until Jade asks for a PR, and never push straight to `master` (every push to
-  `master` deploys to GitHub Pages).
-- **Keep `master` current.** Fetch at the start of every request and before a PR, bring new commits
-  in with `git pull --ff-only --autostash`, and fix any conflicts.
-- **Pull requests** follow Jade's `pr` skill (`~/.claude/skills/pr/SKILL.md`): a `type/short-issue`
-  branch, `type(scope): message` commits (as this repo already uses), before/after screenshots of
-  visual changes on the `pr-screenshots` branch, and never merged by Claude. Afterwards, back to
-  `master`, pull, and open the PR in Firefox.
-- **Record what you learn.** When you discover something non-obvious (a quirk, a decision, a gotcha), add it to this file or the right `documentation/` file in the same change.
+- The default branch is `master`. **Every push to `master` deploys to GitHub Pages**, so changes go
+  through a branch and pull request, never a direct push.
+- Commits use `type(scope): message`, as the history already does.
 
 ## Gotchas
 
